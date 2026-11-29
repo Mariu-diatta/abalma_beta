@@ -1,6 +1,6 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { updateSelectedProduct } from '../slices/cartSlice';
+import { updateSelectedProduct,updateNumberProduct } from '../slices/cartSlice';
 import api from '../services/Axios';
 import { API_ENDPOINTS } from "../services/apiEndpoints";
 import ModalViewProduct from '../pages/ProductViewsDetails';
@@ -44,7 +44,7 @@ const resolveProductsRequest = ({ category, searchQuery }) => {
     };
 };
 
-const GridLayoutProduct = ({ SetCountProduct = () => { } }) => {
+const GridLayoutProduct = () => {
 
     const dispatch = useDispatch();
     const { t } = useTranslation()
@@ -124,7 +124,7 @@ const GridLayoutProduct = ({ SetCountProduct = () => { } }) => {
 
                 const { data: response } = await api.get(url, { params });
 
-                SetCountProduct(response.count)
+                dispatch(updateNumberProduct(response?.count??0))
 
                 const results = extractResults(response);
 
@@ -152,7 +152,7 @@ const GridLayoutProduct = ({ SetCountProduct = () => { } }) => {
 
         fetchProducts();
 
-    }, [activeButtonCategory, categorySelectedData, fetchOwnersFor, SetCountProduct]);
+    }, [activeButtonCategory, categorySelectedData, fetchOwnersFor]);
 
     // Popover catégorie survolée (indépendant de la liste principale)
     useEffect(() => {

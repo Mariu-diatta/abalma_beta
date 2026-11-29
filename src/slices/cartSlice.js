@@ -9,7 +9,8 @@ const initialState = {
     totalPrice: 0,
     productUpdate: null,
     selectedProductView: null,
-    contentBlog:null
+    contentBlog:null,
+    numberProduct:0
 };
 
 const cartSlice = createSlice({
@@ -108,8 +109,10 @@ const cartSlice = createSlice({
         updateContentBlog: (state, action) => {
 
             state.contentBlog = action.payload
-        }
-
+        },
+        updateNumberProduct:(state, action)=> {
+            state.numberProduct= action.payload
+        },
     },
 });
 
@@ -120,7 +123,7 @@ const updateItemCounts = (state) => {
     state.nbItemCustom = sum(state.cardCreated);
 };
 
-export const { addToCart, removeFromCart, decreaseQuantity, clearCart, getTotalPrice, setProductUpdate, updateSelectedProduct, updateContentBlog } = cartSlice.actions;
+export const { addToCart, removeFromCart, decreaseQuantity, clearCart, getTotalPrice, setProductUpdate, updateSelectedProduct, updateContentBlog, updateNumberProduct } = cartSlice.actions;
 
 export default cartSlice.reducer;
 
