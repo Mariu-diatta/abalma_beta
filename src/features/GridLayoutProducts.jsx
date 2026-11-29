@@ -44,7 +44,7 @@ const resolveProductsRequest = ({ category, searchQuery }) => {
     };
 };
 
-const GridLayoutProduct = () => {
+const GridLayoutProduct = ({ SetCountProduct = () => { } }) => {
 
     const dispatch = useDispatch();
     const { t } = useTranslation()
@@ -116,19 +116,25 @@ const GridLayoutProduct = () => {
             try {
 
                 const { url, params } = resolveProductsRequest({
+
                     category: activeButtonCategory,
+
                     searchQuery: categorySelectedData?.query,
                 });
 
                 const { data: response } = await api.get(url, { params });
 
+                SetCountProduct(response.count)
+
                 const results = extractResults(response);
 
                 const filtered = results.filter(
+
                     item => parseInt(item?.quantity_product) !== 0
                 );
 
                 setProducts(filtered);
+
                 setNextPage(response?.next ?? null);
 
                 fetchOwnersFor(filtered);
@@ -146,7 +152,7 @@ const GridLayoutProduct = () => {
 
         fetchProducts();
 
-    }, [activeButtonCategory, categorySelectedData, fetchOwnersFor]);
+    }, [activeButtonCategory, categorySelectedData, fetchOwnersFor, SetCountProduct]);
 
     // Popover catégorie survolée (indépendant de la liste principale)
     useEffect(() => {
@@ -156,7 +162,9 @@ const GridLayoutProduct = () => {
             try {
 
                 const { url, params } = resolveProductsRequest({
+
                     category: isButtonOver,
+
                     searchQuery: null,
                 });
 
@@ -165,6 +173,7 @@ const GridLayoutProduct = () => {
                 const results = extractResults(response);
 
                 const filtered = results.filter(
+
                     item => parseInt(item?.quantity_product) !== 0
                 );
 
@@ -194,10 +203,12 @@ const GridLayoutProduct = () => {
             const results = extractResults(response);
 
             const filtered = results.filter(
+
                 item => parseInt(item?.quantity_product) !== 0
             );
 
             setProducts(prev => [...(Array.isArray(prev) ? prev : []), ...filtered]);
+
             setNextPage(response?.next ?? null);
 
             fetchOwnersFor(filtered);
@@ -219,11 +230,15 @@ const GridLayoutProduct = () => {
     useEffect(() => {
 
         const node = sentinelRef.current;
+
         if (!node) return;
 
         const observer = new IntersectionObserver(
+
             (entries) => {
+
                 if (entries[0].isIntersecting) {
+
                     loadMoreProducts();
                 }
             },

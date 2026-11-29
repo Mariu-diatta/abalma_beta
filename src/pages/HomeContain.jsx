@@ -77,6 +77,7 @@ const HomeContain = () => {
     const [query, setQuery] = useState('');
     const user = useSelector((state) => state.auth.user);
     const { openRoomWith, loadingChat } = useOpenChatRoom({ user });
+    const [countProduct, SetCountProduct] = useState(0);
 
     useEffect(() => {
         let cancelled = false;
@@ -122,7 +123,7 @@ const HomeContain = () => {
                             {/* Quick stats */}
                             <div className="flex flex-row items-center hidden md:flex gap-3 ">
                                 <StatPill icon={Users} label={t("sellers")} value={clients.length || '—'} tone="indigo" className="rounded-md" />
-                                <StatPill icon={ShoppingBag} label={t("products")} value="+1.2k" tone="purple" className="rounded-md" />
+                                <StatPill icon={ShoppingBag} label={t("products")} value={`+${countProduct}`} tone="purple" className="rounded-md" />
                                 <StatPill icon={MessageCircle} label="Discussions" value="87" tone="emerald" className="hidden" />
                                 <StatPill icon={Bell} label="Live" value="24 en ligne" tone="rose" className="hidden" />
                             </div>
@@ -210,7 +211,7 @@ const HomeContain = () => {
                     />
                     <SectionCard className="py-1 px-0 w-full">
 
-                        {activeTab === CONSTANTS.PRODUCTS && <GridLayoutProduct />}
+                        {activeTab === CONSTANTS.PRODUCTS && <GridLayoutProduct SetCountProduct={SetCountProduct} />}
 
                         {activeTab === CONSTANTS.SELERS && (
 
