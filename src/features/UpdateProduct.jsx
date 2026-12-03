@@ -20,6 +20,7 @@ import AfficheForm from "./CreatFormPub";
 import UseVideo from "./UseVideo";
 import AttentionAlertMessage from "../components/AlertMessage";
 
+
 // ─── Constantes ───────────────────────────────────────────────────────────────
 const INITIAL_PRODUCT = {
     code_reference: "", name_product: "", description_product: "",
@@ -104,7 +105,7 @@ const OptionSelector = ({ options, selectedOption, onSelect, isColor, t }) => {
                     border: "1px solid #ccc",
                     borderRadius: 6,
                     background: "#fff",
-                    cursor: "pointer",
+                    cursor: "pointer", zIndex:0
                 }}
             >
                 {isColor ? t("couleur") : t("taille")} : {selectedOption || "?"}
@@ -117,7 +118,7 @@ const OptionSelector = ({ options, selectedOption, onSelect, isColor, t }) => {
                         position: "absolute",
                         top: "110%",
                         left: 0,
-                        zIndex: 1000,
+                        zIndex:9999,
                         background: "#fff",
                         border: "1px solid #ddd",
                         borderRadius: 8,
@@ -209,9 +210,9 @@ const ImageVariantCard = ({ imgIndex, imageVariants, setImageVariants, fieldsRul
 
     return (
 
-        <div className="ap-variant-card ap-section">
+        <div className="ap-variant-card ap-section" style={{zIndex:0}}>
 
-            <div style={{ position: "relative", flexShrink: 0 }}>
+            <div style={{ position: "relative", flexShrink: 0, zIndex:0 }}>
 
                 <img
                     src={img.preview}
@@ -223,7 +224,7 @@ const ImageVariantCard = ({ imgIndex, imageVariants, setImageVariants, fieldsRul
                     type="button"
                     onClick={removeVariant}
                     style={{
-                        position: "absolute", top: -6, right: -6,
+                        position: "absolute", top: -6, right: -6, zIndex:0,
                         width: 20, height: 20, borderRadius: "50%",
                         background: "#ef4444", color: "#fff", border: "2px solid #fff",
                         cursor: "pointer", fontSize: ".7rem", fontWeight: 700,
@@ -238,7 +239,7 @@ const ImageVariantCard = ({ imgIndex, imageVariants, setImageVariants, fieldsRul
 
                 {
                     !fieldsRules?.color ? null :
-                        <div style={{ marginBottom: 6 }}>
+                        <div style={{ marginBottom: 6, zIndex:0 }}>
                             <span className="ap-label">{t("couleur")}</span>
                             <OptionSelector t={t} options={availableColors} selectedOption={img.color} onSelect={(v) => updateVariant("color", v)} isColor />
                         </div>
@@ -246,7 +247,7 @@ const ImageVariantCard = ({ imgIndex, imageVariants, setImageVariants, fieldsRul
 
                 {
                     !fieldsRules?.size ? null :
-                        <div>
+                        <div style={{zIndex:0}}>
                             <span className="ap-label">{t("Taille")}</span>
                             <OptionSelector t={t} options={availableSizes} selectedOption={img.size} onSelect={(v) => updateVariant("size", v)} />
                         </div>
@@ -574,10 +575,87 @@ const AddUploadProduct = () => {
                             onSubmit={saveDataForSubmitForm}
                             style={{ opacity: isUserVerified ? 1 : .5, pointerEvents: isUserVerified ? "auto" : "none" }}
                         >
+
+                            <Field label={t("add_product.select_category")}>
+
+                                <select required id="categorie_product" name="categorie_product" value={dataProduct.categorie_product ?? ""} onChange={(e) => { setCategory(e); handleFileSelect({}); setImageLoaded(null) }} className="ap-select">
+                                    <option value="" disabled>{t("add_product.select_category")}</option>
+                                    {
+                                        LIST_CATEGORIES_KEYS
+                                            ?.filter((value) => value !== CONSTANTS?.ALL)
+                                            .map((value, idx) => (
+                                                <option key={idx} value={value}>
+                                                    {t(`add_product.categories.${value}`)}
+                                                </option>
+                                            ))
+                                    }
+                                </select>
+
+                            </Field>
+
+                            <div className={` ${fields?.length > 0 ? "mb-5 p-2 shadow-md rounded-md" : null}`}>
+                                {
+                                    fields?.map((field, key) => (
+                                        <div className="relative mb-6 w-auto">
+                                            <input
+                                                id={key}
+                                                key={field?.name}
+                                                name={field.name}
+                                                required={field?.required}
+                                                onChange={e => setAttributes(prev => ({ ...prev, [e.target.name]: e.target.value }))}
+                                                placeholder=" "
+                                                className="
+                                                    block w-full px-2.5 pt-5 pb-2.5
+                                                    text-black
+                                                    bg-white
+                                                    border-b
+                                                    border-blue-100
+                                                    focus:outline-none focus:ring-0
+                                                    peer
+                                                "
+                                            />
+                                            <label
+                                                htmlFor={key}
+                                                className="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4"
+                                            >
+                                                {field?.name}
+                                            </label>
+                                        </div>
+                                    ))
+                                }
+                            </div>
+
+                            <Field label={t(" ")}>
+                                <FormElementFileUpload label={t("add_product.ChooseImage")} getFile={handleFileSelect} getImage={setImageLoaded} imageLoaded={imageLoaded} multiple />
+                            </Field>
+
+                            {
+                                (imageVariants?.length > 0) && (
+
+                                    <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 16, zIndex:0 }}>
+                                        {
+                                            imageVariants?.map((_, idx) => (
+
+                                                <ImageVariantCard
+                                                    key={idx}
+                                                    imgIndex={idx}
+                                                    imageVariants={imageVariants}
+                                                    setImageVariants={setImageVariants}
+                                                    fieldsRules={fieldsRules}
+                                                />
+                                            ))
+                                        }
+                                    </div>
+                                )
+                            }
+
                             {/* ── Section 1 : Infos ── */}
                             {currentSection >= 1 && (
 
                                 <div className="ap-section">
+
+
+                                      
 
                                     <SectionTitle icon={STEP_ICONS[0]} text={t("add_product.informations")} />
 
@@ -615,79 +693,6 @@ const AddUploadProduct = () => {
                                 <div className="ap-section" style={{ marginTop: 24 }}>
 
                                     <SectionTitle icon={STEP_ICONS[1]} text={t("add_product.details")} />
-
-                                    <Field label={t("add_product.select_category")}>
-
-                                        <select required id="categorie_product" name="categorie_product" value={dataProduct.categorie_product ?? ""} onChange={(e) => { setCategory(e); handleFileSelect({}); setImageLoaded(null) }} className="ap-select">
-                                            <option value="" disabled>{t("add_product.select_category")}</option>
-                                            {
-                                                LIST_CATEGORIES_KEYS
-                                                    ?.filter((value) => value !== CONSTANTS?.ALL)
-                                                    .map((value, idx) => (
-                                                        <option key={idx} value={value}>
-                                                            {t(`add_product.categories.${value}`)}
-                                                        </option>
-                                                    ))
-                                            }
-                                        </select>
-
-                                    </Field>
-
-                                    <div className={` ${fields?.length > 0 ? "mb-5 p-2 shadow-md rounded-md" : null}`}>
-                                        {
-                                            fields?.map((field, key) => (
-                                                <div className="relative mb-6 w-auto">
-                                                    <input
-                                                        id={key}
-                                                        key={field?.name}
-                                                        name={field.name}
-                                                        required={field?.required}
-                                                        onChange={e => setAttributes(prev => ({ ...prev, [e.target.name]: e.target.value }))}
-                                                        placeholder=" "
-                                                        className="
-                                                          block w-full px-2.5 pt-5 pb-2.5
-                                                          text-black
-                                                          bg-white
-                                                          border-b
-                                                          border-blue-100
-                                                          focus:outline-none focus:ring-0
-                                                          peer
-                                                        "
-                                                    />
-                                                    <label
-                                                        htmlFor={key}
-                                                        className="absolute text-sm text-gray-500 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4"
-                                                    >
-                                                        {field?.name}
-                                                    </label>
-                                                </div>
-                                            ))
-                                        }
-                                    </div>
-
-                                    <Field label={t("add_product.ChooseImage")}>
-                                        <FormElementFileUpload label={t("add_product.ChooseImage")} getFile={handleFileSelect} getImage={setImageLoaded} imageLoaded={imageLoaded} multiple />
-                                    </Field>
-
-                                    {
-                                        (imageVariants?.length > 0) && (
-
-                                            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 16 }}>
-                                                {
-                                                    imageVariants?.map((_, idx) => (
-
-                                                        <ImageVariantCard
-                                                            key={idx}
-                                                            imgIndex={idx}
-                                                            imageVariants={imageVariants}
-                                                            setImageVariants={setImageVariants}
-                                                            fieldsRules={fieldsRules}
-                                                        />
-                                                    ))
-                                                }
-                                            </div>
-                                        )
-                                    }
 
                                     <Field label={t("helpPage.problemType.description")}>
 

@@ -913,9 +913,9 @@ html, body, #root {
     }
 
     .ap-step-dot.active {
-        background: #f97316;
+        background: #09B1BA;
         color: #fff;
-        box-shadow: 0 0 0 6px rgba(249,115,22,.2);
+        box-shadow: 0 0 0 6px rgba(9,177,186,.2);
         transform: scale(1.12);
     }
 
@@ -951,7 +951,7 @@ html, body, #root {
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
-    color: #f97316;
+    color: #09B1BA;
     margin-bottom: 18px;
     display: flex;
     align-items: center;
@@ -962,7 +962,7 @@ html, body, #root {
         content: '';
         flex: 1;
         height: 1px;
-        background: linear-gradient(to right, rgba(249,115,22,.3), transparent);
+        background: linear-gradient(to right, rgba(9,177,186,.3), transparent);
     }
 
 /* Field */
@@ -995,9 +995,9 @@ html, body, #root {
 }
 
     .ap-input:focus, .ap-select:focus, .ap-textarea:focus {
-        border-color: #f97316;
+        border-color: #09B1BA;
         background: #fff;
-        box-shadow: 0 0 0 3px rgba(249,115,22,.12);
+        box-shadow: 0 0 0 3px rgba(9,177,186,.12);
     }
 
 .ap-select {
@@ -1023,7 +1023,7 @@ html, body, #root {
 
 /* Bouton primaire */
 .ap-btn-primary {
-    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    background: linear-gradient(135deg, #09B1BA 0%, #0891A0 100%);
     color: #fff;
     font-family: 'Outfit', sans-serif;
     font-weight: 600;
@@ -1036,13 +1036,13 @@ html, body, #root {
     align-items: center;
     gap: 8px;
     transition: transform .15s, box-shadow .15s, filter .15s;
-    box-shadow: 0 4px 16px rgba(249,115,22,.35);
+    box-shadow: 0 4px 16px rgba(9,177,186,.35);
 }
 
     .ap-btn-primary:hover {
         filter: brightness(1.07);
         transform: translateY(-1px);
-        box-shadow: 0 6px 22px rgba(249,115,22,.45);
+        box-shadow: 0 6px 22px rgba(9,177,186,.45);
     }
 
     .ap-btn-primary:active {
@@ -1068,8 +1068,8 @@ html, body, #root {
 
     .ap-btn-next:hover {
         background: #e2e8f0;
-        border-color: #f97316;
-        color: #f97316;
+        border-color: #09B1BA;
+        color: #09B1BA;
         transform: translateX(2px);
     }
 
@@ -1106,13 +1106,13 @@ html, body, #root {
 }
 
     .ap-opt-size:hover {
-        border-color: #f97316;
-        color: #f97316;
+        border-color: #09B1BA;
+        color: #09B1BA;
     }
 
     .ap-opt-size.selected {
-        background: #f97316;
-        border-color: #f97316;
+        background: #09B1BA;
+        border-color: #09B1BA;
         color: #fff;
     }
 
@@ -1170,7 +1170,7 @@ html, body, #root {
 }
 
     .ap-social-row:focus-within {
-        border-color: #f97316;
+        border-color: #09B1BA;
     }
 
     .ap-social-row .ap-input {
@@ -4063,13 +4063,13 @@ forget password`*/
     padding: 10px 20px;
     border-radius: 12px;
     border: none;
-    background: linear-gradient(135deg, #f97316, #ea580c);
+    background: linear-gradient(135deg, #09B1BA, #0891A0);
     color: #fff;
     font-family: 'DM Sans', sans-serif;
     font-size: .88rem;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(249,115,22,.35);
+    box-shadow: 0 4px 14px rgba(9,177,186,.35);
     transition: filter .15s, transform .12s, box-shadow .15s;
     white-space: nowrap;
 }
@@ -4077,7 +4077,7 @@ forget password`*/
     .sc-buy-btn:hover {
         filter: brightness(1.08);
         transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(249,115,22,.45);
+        box-shadow: 0 6px 20px rgba(9,177,186,.45);
     }
 
     .sc-buy-btn:active {
@@ -4844,7 +4844,7 @@ forget password`*/
     height: 22px;
     padding: 0 6px;
     border-radius: 99px;
-    background: linear-gradient(135deg, #f59e0b, #f97316);
+    background: linear-gradient(135deg, #f59e0b, #09B1BA);
     color: #fff;
     font-size: .7rem;
     font-weight: 700;
@@ -6583,3 +6583,428 @@ forget password`*/
 .message:active {
     cursor: grabbing;
 }
+/* ═══════════════════════════════════════════════════════════════
+   VINTED-STYLE REFINEMENTS FOR ADD PRODUCT PAGE (Abalma)
+   ═══════════════════════════════════════════════════════════════ */
+
+.ap-root {
+    background: #f8fafc !important;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.ap-card {
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.04) !important;
+    padding: 20px 16px !important;
+}
+
+.ap-section-title {
+    color: #09B1BA !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.08em !important;
+}
+
+.ap-section-title::after {
+    background: linear-gradient(to right, rgba(9,177,186,0.35), transparent) !important;
+}
+
+.ap-input, .ap-select, .ap-textarea {
+    border: 1.5px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    padding: 12px 14px !important;
+    font-size: 0.95rem !important;
+    transition: border-color 0.2s, box-shadow 0.2s !important;
+}
+
+.ap-input:focus, .ap-select:focus, .ap-textarea:focus {
+    border-color: #09B1BA !important;
+    box-shadow: 0 0 0 3px rgba(9,177,186,0.15) !important;
+    outline: none !important;
+}
+
+.ap-btn-primary {
+    background: #09B1BA !important;
+    background-image: none !important;
+    border-radius: 12px !important;
+    font-weight: 600 !important;
+    padding: 14px 24px !important;
+    box-shadow: 0 4px 14px rgba(9,177,186,0.35) !important;
+}
+
+.ap-btn-primary:hover {
+    background: #0891A0 !important;
+    filter: none !important;
+    transform: translateY(-1px) !important;
+}
+
+.ap-step-dot.active {
+    background: #09B1BA !important;
+    box-shadow: 0 0 0 6px rgba(9,177,186,0.2) !important;
+}
+
+.ap-step-dot.done {
+    background: #09B1BA !important;
+    box-shadow: 0 0 0 4px rgba(9,177,186,0.18) !important;
+}
+
+.ap-step-line {
+    background: linear-gradient(to right, #09B1BA, #e2e8f0) !important;
+}
+
+.ap-variant-card {
+    border-radius: 14px !important;
+    border: 1.5px solid #f1f5f9 !important;
+    background: #fafafa !important;
+}
+
+.ap-photo-zone {
+    border: 2px dashed #09B1BA;
+    border-radius: 16px;
+    background: rgba(9,177,186,0.04);
+    padding: 20px 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    transition: background 0.2s;
+}
+
+.ap-photo-zone:hover {
+    background: rgba(9,177,186,0.08);
+}
+
+.ap-sticky-publish {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    padding: 12px 16px;
+    z-index: 40;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+}
+
+/*
+ * Présentation inspirée des codes visuels de Vinted.
+ * Couche CSS uniquement : aucune modification des paramètres,
+ * de la validation, des états, des appels API ou du payload.
+ */
+
+.ap-root {
+    --ap-vinted: #087f78;
+    --ap-vinted-dark: #06665f;
+    --ap-ink: #202c33;
+    --ap-muted: #68777d;
+    --ap-line: #dce3e5;
+    --ap-soft: #f5f7f7;
+    --ap-white: #fff;
+    color: var(--ap-ink);
+    background: #f5f7f7 !important;
+    padding: clamp(22px, 5vw, 58px) 16px 110px !important;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+    .ap-root * {
+        box-sizing: border-box;
+    }
+
+    .ap-root .ap-card,
+    .ap-root .ap-summary-card {
+        width: 100%;
+        max-width: 650px !important;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 34px);
+        background: var(--ap-white);
+        border: 1px solid #e6ebec;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(32, 44, 51, .055);
+    }
+
+    .ap-root .ap-stepper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin: 0 auto 30px;
+        max-width: 390px;
+    }
+
+    .ap-root .ap-step-dot {
+        display: grid;
+        place-items: center;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        border: 2px solid #dce4e5;
+        border-radius: 50%;
+        background: #fff;
+        color: #78868a;
+        font-size: 13px;
+        font-weight: 750;
+        transition: .2s ease;
+    }
+
+        .ap-root .ap-step-dot.active,
+        .ap-root .ap-step-dot.done {
+            color: #fff;
+            border-color: var(--ap-vinted);
+            background: var(--ap-vinted);
+        }
+
+    .ap-root .ap-step-line {
+        height: 2px;
+        flex: 1;
+        background: var(--ap-vinted);
+        opacity: .7;
+    }
+
+        .ap-root .ap-step-line.pending {
+            background: #dce4e5;
+            opacity: 1;
+        }
+
+    .ap-root .ap-section {
+        padding: 0 0 24px;
+        margin: 0 0 24px;
+        border-bottom: 1px solid #edf0f1;
+    }
+
+        .ap-root .ap-section:last-of-type {
+            border-bottom: 0;
+        }
+
+    .ap-root .ap-section-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: var(--ap-ink);
+        font-size: 18px;
+        line-height: 1.35;
+        font-weight: 750;
+        letter-spacing: -.025em;
+    }
+
+        .ap-root .ap-section-title > span:first-child {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: #e8f5f3;
+            font-size: 17px;
+        }
+
+    .ap-root .ap-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0 0 19px;
+        min-width: 0;
+    }
+
+        .ap-root .ap-label,
+        .ap-root .ap-field > label {
+            color: #344449;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .005em;
+        }
+
+    .ap-root .ap-input,
+    .ap-root .ap-select,
+    .ap-root .ap-textarea,
+    .ap-root input.ap-input,
+    .ap-root textarea.ap-textarea,
+    .ap-root select.ap-select {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        padding: 12px 14px;
+        border: 1px solid var(--ap-line);
+        border-radius: 10px;
+        outline: none;
+        background: #fff;
+        color: var(--ap-ink);
+        font: inherit;
+        font-size: 14px;
+        box-shadow: none;
+        transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .ap-root .ap-textarea,
+    .ap-root textarea.ap-textarea {
+        min-height: 118px;
+        resize: vertical;
+        line-height: 1.55;
+    }
+
+        .ap-root .ap-input:focus,
+        .ap-root .ap-select:focus,
+        .ap-root .ap-textarea:focus,
+        .ap-root input:focus,
+        .ap-root textarea:focus,
+        .ap-root select:focus {
+            border-color: var(--ap-vinted);
+            box-shadow: 0 0 0 3px rgba(8, 127, 120, .12);
+        }
+
+    .ap-root input::placeholder,
+    .ap-root textarea::placeholder {
+        color: #9aa6a9;
+    }
+
+    .ap-root .ap-char-count {
+        margin: 6px 2px 0;
+        color: #829094;
+        text-align: right;
+        font-size: 11px;
+    }
+
+    .ap-root .ap-btn-next,
+    .ap-root .ap-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 49px;
+        margin-top: 12px;
+        padding: 13px 20px;
+        border: 1px solid var(--ap-vinted);
+        border-radius: 10px;
+        background: var(--ap-vinted);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 750;
+        cursor: pointer;
+        box-shadow: 0 4px 10px rgba(8, 127, 120, .13);
+        transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
+
+        .ap-root .ap-btn-next:hover,
+        .ap-root .ap-btn-primary:hover {
+            background: var(--ap-vinted-dark);
+            box-shadow: 0 6px 16px rgba(8, 127, 120, .2);
+            transform: translateY(-1px);
+        }
+
+        .ap-root .ap-btn-next:active,
+        .ap-root .ap-btn-primary:active {
+            transform: translateY(0);
+        }
+
+    .ap-root .ap-verify-banner {
+        padding: 12px 14px;
+        border: 1px solid #f3d9a6;
+        border-radius: 10px;
+        background: #fff9eb;
+        color: #8a5a13;
+        font-size: 13px;
+    }
+
+    .ap-root .ap-variant-card {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 13px;
+        border: 1px solid #e6ebec;
+        border-radius: 12px;
+        background: #fbfcfc;
+    }
+
+        .ap-root .ap-variant-card img {
+            width: 88px !important;
+            height: 88px !important;
+            border-radius: 10px !important;
+        }
+
+    .ap-root .ap-social-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+        .ap-root .ap-social-row .ap-input {
+            flex: 1;
+        }
+
+    .ap-root .ap-summary-card {
+        max-width: 700px !important;
+    }
+
+    .ap-root .ap-summary-field {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid #e9eeee;
+        border-radius: 11px;
+        background: #fbfcfc;
+    }
+
+        .ap-root .ap-summary-field p {
+            margin-top: 0;
+        }
+
+    .ap-root .ap-fade {
+        animation: ap-vinted-enter .28s ease both;
+    }
+
+@keyframes ap-vinted-enter {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .ap-root {
+        padding: 18px 10px 100px !important;
+    }
+
+        .ap-root .ap-card,
+        .ap-root .ap-summary-card {
+            padding: 19px 15px;
+            border-radius: 14px;
+        }
+
+        .ap-root .ap-section-title {
+            font-size: 16px;
+        }
+
+        .ap-root .ap-variant-card {
+            align-items: flex-start;
+        }
+
+            .ap-root .ap-variant-card img {
+                width: 72px !important;
+                height: 72px !important;
+            }
+
+        .ap-root .ap-summary-card > div:last-child {
+            justify-content: stretch !important;
+        }
+
+            .ap-root .ap-summary-card > div:last-child button {
+                flex: 1 1 100%;
+            }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ap-root *,
+    .ap-root *::before,
+    .ap-root *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+

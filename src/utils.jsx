@@ -438,7 +438,7 @@ export const productViews = async (dataProduct, setProductNbViews) => {
 
         const response = await api.get(API_ENDPOINTS.PRODUCTS.DETAILS_SLASH(dataProduct.id));
 
-        const totalViews = response?.data?.view_count ?? 0;
+        const totalViews = response?.data?.total_views ?? 0;
 
         // ✅ Mise à jour de l’état si possible
         setProductNbViews(totalViews);
