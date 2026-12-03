@@ -144,11 +144,13 @@ const ProductCard = ({ item, isInCart, owner, openModal }) => {
                                 alt={item?.name_product || "Produit"}
                                 loading="lazy"
                                 className="
-                                    relative z-[1] h-auto max-h-full w-auto max-w-full
-                                    object-cover p-2
-                                    transition-transform duration-500 ease-out
-                                    group-hover:scale-[1.035]
-                                "
+                                absolute inset-0
+                                z-[1]
+                                w-full h-full
+                                object-cover
+                                transition-transform duration-500 ease-out
+                                group-hover:scale-[1.035]
+                            "
                                 onError={() => setImageError(true)}
                             />
                         ) : (
