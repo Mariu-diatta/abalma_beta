@@ -911,7 +911,7 @@ const ProfileCard = () => {
                                         gap-2
                                         justify-start
                                     ">
-                                        <div className="flex flex-col justify-start items-start mt-3">
+                                        <div className="flex flex-col justify-start items-start ">
 
                                             <h1 className="
                                                 truncate
