@@ -907,7 +907,7 @@ const ProfileCard = () => {
                                     <div className="
                                         flex
                                         flex-wrap
-                                        items-center
+                                        items-start
                                         gap-2
                                         justify-start
                                     ">
