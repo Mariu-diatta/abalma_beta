@@ -907,19 +907,40 @@ const ProfileCard = () => {
                                     <div className="
                                         flex
                                         flex-wrap
-                                        items-start
+                                        items-center
                                         gap-2
                                         justify-start
                                     ">
-                                        <h1 className="
-                                            truncate
-                                            text-2xl
-                                            font-bold
-                                            tracking-tight
-                                            sm:text-3xl
-                                        ">
-                                            {formData.prenom}
-                                        </h1>
+                                        <div className="flex flex-col justify-start items-start">
+
+                                            <h1 className="
+                                                truncate
+                                                text-2xl
+                                                font-bold
+                                                tracking-tight
+                                                sm:text-3xl
+                                            ">
+                                               {formData.prenom}
+                                            </h1>
+
+                                            {formData.nom && (
+                                                <p className="
+                                                    mt-1
+                                                    text-sm
+                                                    font-medium
+                                                    text-gray-500 text-start
+                                                ">
+                                                    @{formData.nom
+                                                        .trim()
+                                                        .toLowerCase()
+                                                        .replace(
+                                                            /\s+/g,
+                                                            ''
+                                                        )}
+                                                </p>
+                                            )}
+
+                                        </div>
 
                                         {userProfile?.is_pro && (
                                             <span
@@ -964,23 +985,6 @@ const ProfileCard = () => {
                                             </span>
                                         )}
                                     </div>
-
-                                    {formData.nom && (
-                                        <p className="
-                                            mt-1
-                                            text-sm
-                                            font-medium
-                                            text-gray-500 text-start
-                                        ">
-                                            @{formData.nom
-                                                .trim()
-                                                .toLowerCase()
-                                                .replace(
-                                                    /\s+/g,
-                                                    ''
-                                                )}
-                                        </p>
-                                    )}
 
                                     {/* BIO */}
                                     <p className="
@@ -1027,7 +1031,7 @@ const ProfileCard = () => {
                                 justify-start
                                 gap-2
                                 pt-2
-                                md:justify-center
+                                md:justify-start
                                 md:items-center
                             ">
                                 {isCurrentUser && (
