@@ -23,7 +23,6 @@ const ListProductByCategory = ({ filteredItems, cartItems, owners, openModal }) 
                 lg:grid-cols-4
                 xl:grid-cols-5
                 gap-1
-                md:gap-2
                 w-full
                 px-1
                 pb-3
