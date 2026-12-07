@@ -132,13 +132,13 @@ const NavbarHeader = () => {
                     <button
                         onClick={() => setOpen(prev => !prev)}
                         id="navbarToggler"
-                        className={`sm:hidden z-[71] p-2.5 rounded-full text-black dark:bg-dark-3 dark:text-white hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-200 ${open ? "navbarTogglerActive z-[9999] bg-gray-100" : ""}`}
+                        className={`sm:hidden z-[71] w-full p-1.5 rounded-lg  shadow-md text-black dark:bg-dark-3 dark:text-white hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-200 ${open ? "navbarTogglerActive z-[9999] bg-gray-100" : ""}`}
                         aria-label="Toggle navigation"
                         aria-expanded={open}
                     >
-                        <span className={`block w-6 h-0.5 rounded-full bg-gray-700 dark:bg-gray-400 my-[6px] transition-transform duration-200 ${open ? "rotate-45 translate-y-[7px]" : ""}`} />
-                        <span className={`block w-4 h-0.5 rounded-full bg-gray-600 dark:bg-gray-300 my-[6px] transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
-                        <span className={`block w-2 h-0.5 rounded-full bg-gray-500 dark:bg-gray-200 my-[6px] transition-transform duration-200 ${open ? "-rotate-45 -translate-y-[7px] w-6" : ""}`} />
+                        <span className={`block w-12 h-0.5 rounded-full bg-blue-700  my-[6px] transition-transform duration-200 ${open ? "rotate-45 translate-y-[7px]" : ""}`} />
+                        <span className={`block w-10 h-0.5 rounded-full bg-blue-600  my-[6px] transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
+                        <span className={`block w-6 h-0.5 rounded-full bg-blue-500  my-[6px] transition-transform duration-200 ${open ? "-rotate-45 -translate-y-[7px] w-6" : ""}`} />
                     </button>
 
                     <span className="hidden md:block">

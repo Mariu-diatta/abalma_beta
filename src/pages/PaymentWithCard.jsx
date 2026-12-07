@@ -68,6 +68,8 @@ export function PaymentWithCard({ refRate }) {
 
     const dataItems = useSelector((state) => state.cart.items);
     const currentUser = useSelector((state) => state.auth.user);
+    const nbItems = useSelector((state) => state.cart.nbItem);
+     const totalPrice = useSelector((state) => state.cart.totalPrice);
 
     const [clientSecret, setClientSecret] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -75,6 +77,7 @@ export function PaymentWithCard({ refRate }) {
     const currentUserNotConnected = !currentUser?.email;
 
     const createOrder = async () => {
+         //console.log("Affiche les données ::=>",dataItems)
         if (currentUserNotConnected) {
             alert("Utilisateur non connecté");
             return;
@@ -88,6 +91,8 @@ export function PaymentWithCard({ refRate }) {
                 {
                     items: dataItems,
                     currency: refRate,
+                    nbItems:nbItems,
+                    totalPrice:totalPrice,
                     email: currentUser.email,
                 },
                 { withCredentials: true }
