@@ -189,7 +189,7 @@ const HomeContain = () => {
 
                 {/* ============ STORIES VENDEURS ============ */}
                 {
-                    user?
+                    user? 
                     <section className="px-1 mt-5 hidden">
                         <SectionCard className="py-3">
                             <SellerStoriesBar />
