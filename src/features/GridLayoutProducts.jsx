@@ -44,6 +44,12 @@ const resolveProductsRequest = ({ category, searchQuery }) => {
     };
 };
 
+const SectionCard = ({ children, className = '' }) => (
+    <div className={`bg-white/90 backdrop-blur border border-slate-200/70 shadow-md shadow-slate-200/50 rounded-2xl transition-shadow hover:shadow-lg ${className}`}>
+        {children}
+    </div>
+);
+
 const GridLayoutProduct = () => {
 
     const dispatch = useDispatch();
@@ -276,12 +282,15 @@ const GridLayoutProduct = () => {
                 owners={owners}
 
             />
+            <section className="px-1 py-1 ">
+                <SectionCard className="py-0.5 ">
+                    <aside className={`${filteredItemsLenght ? "hidden" : "p-0"}`}>
 
-            <aside className={`${filteredItemsLenght ? "hidden" : "p-0"}`}>
+                        <PaginationProduit products={filteredItemsPopover} />
 
-                <PaginationProduit products={filteredItemsPopover} />
-
-            </aside>
+                    </aside>
+                </SectionCard>
+            </section>
 
             <main className="h-full overflow-x-hidden">
 
