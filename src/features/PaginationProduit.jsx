@@ -121,7 +121,7 @@ const PaginationProduit = ({ products = [] }) => {
 
         el.style.transform =
             `
-            translateY(-18px)
+            translateY(-18px) z-9999
             scale(1.08)
             rotate(0deg)
             `;
@@ -287,7 +287,7 @@ const PaginationProduit = ({ products = [] }) => {
             relative
             group
             w-full
-            py-2
+            py-1
             overflow-hidden
             "
         >
@@ -324,7 +324,7 @@ const PaginationProduit = ({ products = [] }) => {
 
          <div 
              ref={scrollRef} 
-             className=" fan-track flex overflow-x-auto w-full scroll-smooth pt-10 pb-4 scrollbar-hidden " 
+             className=" fan-track flex overflow-x-auto w-full scroll-smooth pt-2 pb-2 scrollbar-hidden "
              style={{ gap: 0, 
              paddingLeft: "max(1rem, calc((100% - 11rem) / 2))", 
              paddingRight: "max(1rem, calc((100% - 11rem) / 2))", 
@@ -381,7 +381,7 @@ const PaginationProduit = ({ products = [] }) => {
                                     border
                                     border-gray-100
                                     aspect-square
-                                    hover:shadow-md
+                                    hover:shadow-lg
                                     transition-shadow
                                 "
 
