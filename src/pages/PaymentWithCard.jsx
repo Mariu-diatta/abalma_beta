@@ -77,7 +77,7 @@ export function PaymentWithCard({ refRate }) {
     const currentUserNotConnected = !currentUser?.email;
 
     const createOrder = async () => {
-         //console.log("Affiche les données ::=>",dataItems)
+        console.log("Affiche les données ::=>",dataItems)
         if (currentUserNotConnected) {
             alert("Utilisateur non connecté");
             return;

@@ -256,8 +256,8 @@ const ListProductShoppingCart = () => {
 
 
                     {itemsData?.map((prod, i) => {
-                        const qty = prod?.quantity_sold || 0;
-                        const price = Number(prod?.price_product) || 0;
+                        const qty = prod?.quantity_sold ;
+                        const price = Number(prod?.price_product);
                         const total = (price * qty).toFixed(CONSTANTS?.DECIMALS_DIGITS);
                         const imgSrc = prod?.variants?.[0]?.image;
                         const maxed = !canIncreaseQty(prod);
@@ -340,6 +340,7 @@ const ListProductShoppingCart = () => {
                 </div>
 
                 {/* Actions paiement */}
+
                 <PaymentButtonsLayouts>
                     <>
 

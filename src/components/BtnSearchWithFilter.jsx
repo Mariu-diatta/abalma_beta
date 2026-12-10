@@ -72,7 +72,7 @@ const SearchBar = ({disabled = false }) => {
     return (
 
         <span
-            className={`sticky top-[6dvh] md:top-1 flex justify-center items-start z-10 md:z-50 py-6 px-3 md:px-0 md:w-1/2 scroll:pt-5 md:py-0 lg:py-0 ${currentNav === ENDPOINTS?.HOME ? "w-full" :"sticky top-0 "}
+            className={`sticky top-[6dvh] md:top-1 flex justify-center items-start z-10 md:z-50 py-6 px-1 w-auto md:px-0 md:w-1/2 scroll:pt-5 md:py-0 lg:py-0 ${currentNav === ENDPOINTS?.HOME ? "w-full" :"sticky top-0 "}
                   ${ItemsNav.includes(currentNav) ? "w-full" : !!currentNav && "hidden"}`}
         >
             <form
@@ -99,7 +99,7 @@ const SearchBar = ({disabled = false }) => {
                 <input
                     ref={searchBtnRef}
                     type="search"
-                    className={`bg-white/10  block px-2.5 py-1.5 w-full z-10 text-md rounded-e-full border-l-0 border border-gray-200 dark:placeholder-gray-400 focus:outline-none focus:ring-0`}
+                    className={`bg-white/10  block px-0.5 py-1.5 w-full z-10 text-md rounded-e-full border-l-0 border border-gray-200 dark:placeholder-gray-400 focus:outline-none focus:ring-0`}
                     placeholder={`${t("Search")} ${selectedCategory ? selectedCategory?.replace(/_/g, " ").toLowerCase() : (t('All')).toLowerCase() } `}
                     value={searchTerm??""}
                     onChange={(e) => {

@@ -136,8 +136,8 @@ const NavbarHeader = () => {
                         aria-label="Toggle navigation"
                         aria-expanded={open}
                     >
-                        <span className={`block w-12 h-0.5 rounded-full bg-blue-700  my-[6px] transition-transform duration-200 ${open ? "rotate-45 translate-y-[7px]" : ""}`} />
-                        <span className={`block w-10 h-0.5 rounded-full bg-blue-600  my-[6px] transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
+                        <span className={`block w-6 h-0.5 rounded-full bg-blue-700  my-[6px] transition-transform duration-200 ${open ? "rotate-45 translate-y-[7px]" : ""}`} />
+                        <span className={`block w-6 h-0.5 rounded-full bg-blue-600  my-[6px] transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
                         <span className={`block w-6 h-0.5 rounded-full bg-blue-500  my-[6px] transition-transform duration-200 ${open ? "-rotate-45 -translate-y-[7px] w-6" : ""}`} />
                     </button>
 

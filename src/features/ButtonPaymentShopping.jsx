@@ -28,7 +28,7 @@ const BuyButtonWithPaymentForm = ({ total_price, reference }) => {
 
         setLoading(true);
         setError(null);
-
+        console.log("Les données de la transaction :::", dataItems)
         try {
             const res = await api.post(
                 API_ENDPOINTS.PAYMENTS.CREATE_PAYMENT, // ← endpoint Checkout (nom conservé)

@@ -878,6 +878,9 @@ i18n
                 forgetPswd: {
                     "title": "Forgot Password",
                     "getCode": "Send Code",
+                     "subtitle1": "Enter your email address to receive a password reset link",
+                     "subtitle2": "Choose your new password",
+                     "subtitle3": "Your password has been reset successfully",
                     "code": "Received Code",
                     "reset": "Reset Password",
                     "success": "Password successfully reset!",
@@ -919,7 +922,7 @@ i18n
                 "trends_coming_soon": "Les tendances arrivent bientôt.",
                 "real_time_activity": "Activité en temps réel",
                 "recent_activity": "Achats récents • discussions • vendeurs actifs",
-                "online_24": "24 en ligne",
+                "online_24": "24/24 en ligne",
                 "go_pro_priority": "Passez PRO pour vendre plus et apparaître en priorité",
                 "user_reviews": "Avis utilisateurs",
                 "boost_visibility": "Booster votre visibilité",
@@ -1732,6 +1735,9 @@ i18n
 
                 forgetPswd: {
                     "title": "Mot de passe oublié",
+                    "subtitle1":"Entrez votre email pour recevoir un lien de réinitialisation",
+                    "subtitle2": "Choisir ton nouveau mot de passe",
+                    "subtitle3":"Votre mot de passe a été réinitialisé",
                     "getCode": "Envoyer le code",
                     "code": "Code reçu",
                     "reset": "Réinitialiser le mot de passe",
@@ -2566,6 +2572,9 @@ i18n
 
                 forgetPswd: {
                     "title": "Contraseña olvidada",
+                    "subtitle1": "Introduce tu dirección de correo electrónico para recibir un enlace de restablecimiento",
+                    "subtitle2": "Elige tu nueva contraseña",
+                    "subtitle3": "Tu contraseña se ha restablecido correctamente",
                     "getCode": "Enviar el código",
                     "code": "Código recibido",
                     "reset": "Restablecer la contraseña",
