@@ -4,7 +4,7 @@ const Logo = () => {
 
     return (
 
-        <svg width="150" height="50" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+        <svg width="178" height="50" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
 
 
             <defs>
