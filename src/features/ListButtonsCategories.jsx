@@ -111,7 +111,7 @@ const ListButtonsCategories = ({
     const activeKey = normalizeKey(activateButtonCategory ?? "");
 
     return (
-        <div className="relative inline-block">
+        <div className="relative inline-block px-1">
 
             {/* ── Bouton déclencheur ── */}
             <motion.button
@@ -121,11 +121,11 @@ const ListButtonsCategories = ({
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.97 }}
                 className={`
-                    flex items-center gap-2 px-1 py-2.5 rounded-xl text-sm font-medium mt-2
-                    border transition-all duration-200 select-none
+                    flex items-center gap-2 px-2 py-2.5 rounded-xl text-sm font-medium mt-3
+                    border border-blue-300 transition-all duration-200 select-none
                     ${isOpen
-                        ? " border-0 text-indigo-600"
-                        : " border-0 text-gray-600 hover:border-indigo-200 hover:text-indigo-500"
+                        ? " text-indigo-600"
+                        : " text-gray-600 hover:border-indigo-200 hover:text-indigo-500"
                     }
                 `}
             >
