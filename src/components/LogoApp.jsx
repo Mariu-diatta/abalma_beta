@@ -4,7 +4,7 @@ const Logo = () => {
 
     return (
 
-        <svg width="200" height="50" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
+        <svg width="200" height="100" viewBox="0 0 260 100" xmlns="http://www.w3.org/2000/svg">
 
             <defs>
                 <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
@@ -13,11 +13,11 @@ const Logo = () => {
                 </linearGradient>
             </defs>
 
-            <rect x="10" y="10" width="90" height="90" rx="20" fill="url(#grad)" />
+            <rect x="10" y="9" width="90" height="90" rx="20" fill="url(#grad)" />
 
-            <path d="M60 30 L85 90 H75 L70 75 H50 L45 90 H35 Z M55 65 H65 L60 50 Z" fill="white" />
+            <path d="M60 20 L85 85 H75 L70 75 H50 L45 85 H35 Z M55 65 H65 L60 50 Z" fill="white" />
 
-            <text x="80" y="80" fontFamily="Arial, Helvetica, sans-serif" fontSize="60" fill="gray" fontWeight="600" letterSpacing="2">
+            <text x="80" y="76" fontFamily="Arial, Helvetica, sans-serif" fontSize="60" fill="gray" fontWeight="600" letterSpacing="2">
                 balma
             </text>
 
