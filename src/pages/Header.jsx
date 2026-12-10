@@ -96,9 +96,9 @@ const NavbarHeader = () => {
                 id="header"
                 className={`
                 flex 
-                items-center justify-center fixed max-h-[8dvh]
+                items-center fixed max-h-[8dvh]
                 w-full
-                px-2 md:px-6
+                px-3 md:px-6
                 top-0
                 left-0
                 right-0
@@ -107,15 +107,15 @@ const NavbarHeader = () => {
                 duration-300
                 ease-in-out
                 backdrop-blur-md
-                shadow-sm py-1
+                shadow-sm
                 bg-white
                 ${visible ? "translate-y-0 mb-0 " : "-translate-y-full"}`
                 }
             >
-                <Logo/>
+                <Logo />
 
                 {!isHidden && (
-                    <div className={`flex w-full items-center gap-2 ${isCentered ? "justify-center" : "justify-end"}`}>
+                    <div className={`flex w-full items-center gap-3 ${isCentered ? "justify-center" : "justify-end"}`}>
 
                         <span className="hidden md:block">
                             <ButtonNavigate tabs={getTabsNavigationsItems(currentNav, t)} />
@@ -132,7 +132,7 @@ const NavbarHeader = () => {
                     <button
                         onClick={() => setOpen(prev => !prev)}
                         id="navbarToggler"
-                        className={`sm:hidden bg-gray-100 h-full z-[71] w-full px-1.5 py-1 rounded-lg text-black dark:bg-dark-3 dark:text-white hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-200 ${open ? "navbarTogglerActive z-[9999] bg-gray-100" : ""}`}
+                        className={`sm:hidden bg-gray-100 z-[71] w-full px-1.5 py-1 rounded-lg text-black dark:bg-dark-3 dark:text-white hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-200 ${open ? "navbarTogglerActive z-[9999] bg-gray-100" : ""}`}
                         aria-label="Toggle navigation"
                         aria-expanded={open}
                     >
