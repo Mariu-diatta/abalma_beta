@@ -6,6 +6,7 @@ const Logo = () => {
 
         <svg width="150" height="50" viewBox="0 0 300 100" xmlns="http://www.w3.org/2000/svg">
 
+
             <defs>
                 <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stopColor="#4F46E5" />
