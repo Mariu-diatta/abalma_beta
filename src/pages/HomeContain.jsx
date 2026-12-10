@@ -111,7 +111,7 @@ const HomeContain = () => {
             <main className="min-h-screen bg-gradient-to-b from-slate-50 via-indigo-50/30 to-purple-50/30 overflow-x-hidden mt-0">
 
                 {/* ============ HERO / COMPOSER ============ */}
-                <section className="px-1 pt-1 w-full">
+                <section className="px-1 pt-2 w-full">
 
                     <SectionCard className="grid grid-cols-1 md:grid-cols-2 py-2 px-0.5 space-y-4 space-x-0 relative overflow-hidden w-full ring-1 ring-indigo-100/60 items-center">
 
@@ -189,7 +189,7 @@ const HomeContain = () => {
 
                 {/* ============ STORIES VENDEURS ============ */}
                 {
-                    user? 
+                    user?
                     <section className="px-1 mt-5 hidden">
                         <SectionCard className="py-3">
                             <SellerStoriesBar />
@@ -200,7 +200,7 @@ const HomeContain = () => {
                 }
 
                 {/* ============ FEED PRINCIPAL ============ */}
-                <section className="px-0 mt-1 w-full">
+                <section className="px-0 mt-5 w-full">
                     <SectionHeader
                         emoji="🔥"
                         title={
@@ -245,7 +245,7 @@ const HomeContain = () => {
                 </section>
 
                 {/* ============ PUB / AFFICHE ============ */}
-                <section className="px-1 mt-3">
+                <section className="px-1 mt-6">
                     <SectionCard className="overflow-hidden">
                         <AffichePortal />
                     </SectionCard>
