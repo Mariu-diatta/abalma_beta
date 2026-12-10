@@ -509,7 +509,7 @@ const AddUploadProduct = () => {
             </div>
 
             <div
-                className="ap-root pt-[20dvh] pb-[10dvh] px-2"
+                className=" py-[10dvh] px-1"
                 style={{
                     minHeight: "100vh",
                     background: "",
@@ -565,7 +565,7 @@ const AddUploadProduct = () => {
                     </ProductSummary>
                 ) : (
                     <div
-                        className="ap-card"
+                        className="ap-card pt-[10dvh]"
                         style={{ maxWidth: 560, margin: "0 auto" }}
                     >
                         {/* Stepper */}
