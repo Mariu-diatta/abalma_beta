@@ -140,7 +140,7 @@ const HomeContain = () => {
                             {/* Quick stats */}
                             <div className="flex items-center block md:hidden gap-3">
                                 <StatPill icon={Users} label={t("sellers")} value={clients.length || '—'} tone="indigo" className="w-auto rounded-md" />
-                                <StatPill icon={ShoppingBag} label={t("products")} value="+1.2k" tone="purple" className="w-auto rounded-md" />
+                                <StatPill icon={ShoppingBag} label={t("products")} value={`+${countNumberProducts}`} tone="purple" className="w-auto rounded-md" />
                                 <StatPill icon={MessageCircle} label="Discussions" value="87" tone="emerald" className="hidden" />
                                 <StatPill icon={Bell} label="Live" value="24 en ligne" tone="rose" className="hidden" />
                             </div>
