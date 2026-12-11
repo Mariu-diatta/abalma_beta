@@ -15,11 +15,12 @@ import PaginationProduit from './PaginationProduit';
 const DEFAULT_ACTIVE_CATEGORY = CONSTANTS?.ALL;
 
 // Résout l'URL + les params d'API selon catégorie / recherche
-const resolveProductsRequest = ({ category, searchQuery }) => {
+const resolveProductsRequest = ({ category, searchQuery, param1, param2}) => {
 
     if (searchQuery) {
         return {
-            url: API_ENDPOINTS.PRODUCTS.FILTER_SEARCH(searchQuery),
+            url: (param1?.toLowerCase()===param2?.toLowerCase())?
+            API_ENDPOINTS.PRODUCTS.DEFAULT_LIST:API_ENDPOINTS.PRODUCTS.FILTER_SEARCH(searchQuery),
             params: {},
         };
     }
@@ -120,12 +121,15 @@ const GridLayoutProduct = () => {
             setLoading(true);
 
             try {
-
                 const { url, params } = resolveProductsRequest({
 
-                    category: activeButtonCategory,
+                    category: activeButtonCategory??CONSTANTS.ALL,
 
-                    searchQuery: categorySelectedData?.query,
+                    searchQuery: categorySelectedData?.query??CONSTANTS.ALL,
+
+                    param1 : categorySelectedData?.query,
+
+                    param2 : activeButtonCategory
                 });
 
                 const { data: response } = await api.get(url, { params });
@@ -262,6 +266,12 @@ const GridLayoutProduct = () => {
         dispatch(updateSelectedProduct(modalData));
 
     }, [dispatch, modalData]);
+
+    useEffect(() => {
+
+        setProducts(filteredItemsPopover);
+
+    }, [filteredItemsPopover]);
 
     return (
 

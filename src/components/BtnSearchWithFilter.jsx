@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { updateCategorySelected } from '../slices/navigateSlice';
 import { useTranslation } from 'react-i18next';
-import { ENDPOINTS, ItemsNav} from '../utils';
+import { ENDPOINTS, ItemsNav, CONSTANTS} from '../utils';
 import clsx from "clsx";
 
 const SearchBar = ({disabled = false }) => {
@@ -23,15 +23,16 @@ const SearchBar = ({disabled = false }) => {
 
         e.preventDefault();
 
-        dispatch(updateCategorySelected({ category: selectedCategory, query: searchTerm }))
-
+        dispatch(updateCategorySelected({
+            category: selectedCategory??CONSTANTS?.ALL,
+            query: searchTerm?.toLowerCase()===(t(CONSTANTS?.ALL))?.toLowerCase()?t(CONSTANTS?.ALL):searchTerm}))
     };
 
     useEffect(
 
         () => {
 
-            setSelectedCategory(categorySelectedOnSearch?.category)
+            setSelectedCategory(categorySelectedOnSearch?.category??CONSTANTS?.ALL)
 
         }, [categorySelectedOnSearch]
     )

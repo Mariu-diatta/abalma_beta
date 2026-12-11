@@ -8,7 +8,7 @@ const ListProductByCategory = ({ filteredItems, cartItems, owners, openModal }) 
 
     const { t } = useTranslation();
 
-    if (!filteredItems || filteredItems?.length === 0) {
+    if (filteredItems?.length === 0) {
         return <NoContentComp content={t('ListItemsFilterProduct.noProduct')} />;
     }
 

@@ -110,7 +110,7 @@ export const API_ENDPOINTS = {
         FILTER_SEARCH: (query) => `products/filter/?search=${query}`,
         // ⚠️ Typo présente dans le code d'origine ("fimter" au lieu de "filter"),
         // conservée à l'identique pour ne pas changer le comportement.
-        HEADER_SEARCH: (query) => `product/fimter?search=${query}`,
+        HEADER_SEARCH: (query) => `products/filter?search=${query}`,
         LIST: 'product/list/',
         DETAILS: (id) => `products_details/${id}/`,
         DETAILS_SLASH: (id) => `/products_details/${id}/`,
