@@ -132,13 +132,13 @@ const NavbarHeader = () => {
                     <button
                         onClick={() => setOpen(prev => !prev)}
                         id="navbarToggler"
-                        className={`sm:hidden bg-gray-100 z-[71] w-full px-1.5 py-1 rounded-lg text-black dark:bg-dark-3 dark:text-white hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-200 ${open ? "navbarTogglerActive z-[9999] bg-gray-100" : ""}`}
+                        className={`sm:hidden bg-gray-100 z-[71] w-full px-1 py-1 rounded-lg text-black dark:bg-dark-3 dark:text-white hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-200 ${open ? "navbarTogglerActive z-[9999] bg-gray-100" : ""}`}
                         aria-label="Toggle navigation"
                         aria-expanded={open}
                     >
-                        <span className={`block w-6 h-0.5 rounded-full bg-blue-700  my-[6px] transition-transform duration-200 ${open ? "rotate-45 translate-y-[7px]" : ""}`} />
-                        <span className={`block w-6 h-0.5 rounded-full bg-blue-600  my-[6px] transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
-                        <span className={`block w-6 h-0.5 rounded-full bg-blue-500  my-[6px] transition-transform duration-200 ${open ? "-rotate-45 -translate-y-[7px]" : ""}`} />
+                        <span className={`block w-6  h-0.5 rounded-full bg-blue-700  my-[6px] transition-transform duration-200 ${open ? "rotate-45 translate-y-[7px]" : ""}`} />
+                        <span className={`block w-6  h-0.5 rounded-full bg-blue-600  my-[6px] transition-opacity duration-200 ${open ? "opacity-0" : "opacity-100"}`} />
+                        <span className={`block w-6  h-0.5 rounded-full bg-blue-500  my-[6px] transition-transform duration-200 ${open ? "-rotate-45 -translate-y-[7px]" : ""}`} />
                     </button>
 
                     <span className="hidden md:block">
