@@ -89,7 +89,7 @@ const BottomNavMobile = () => {
         <>
 
             <nav
-                className={`flex ig-bottom-nav md:hidden bg-white/50  ${visible ? " -translate-y-0" : "translate-y-full"}`}
+                className={`flex justify-between items-center ig-bottom-nav md:hidden bg-white/50  ${visible ? " -translate-y-0" : "translate-y-full"}`}
                 role="navigation"
                 aria-label={t("bottom_nav_label") || "Navigation principale"}
             >
@@ -106,9 +106,10 @@ const BottomNavMobile = () => {
                     type="button"
                     onClick={() => goProtected(ENDPOINTS.ADD_PRODUCT)}
                     aria-label={t("AccountPage.create") || "Créer une annonce"}
-                    className="ig-bottom-nav__add"
+                    className="mx-5"
                 >
                     <PlusSquare size={25} strokeWidth={isAdd ? 2.5 : 1} fill="none" />
+
                 </button>
 
                 <NavButton
@@ -132,7 +133,7 @@ const BottomNavMobile = () => {
                             alt=""
                             className={`w-[26px] h-[26px] rounded-full object-cover${trusted ? " story-ring--trusted" : ""}`}
                             style={{
-                                outline: isProfile ? "2px solid var(--color-primary, #0095F6)" : "none",
+                                outline: isProfile ? "1px solid var(--color-primary, #0095F6)" : "none",
                                 outlineOffset: 1,
                             }}
                         />

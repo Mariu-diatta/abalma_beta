@@ -6116,11 +6116,11 @@ forget password`*/
 
 /* Variante compacte (avatars de la strip stories / en-tête de chat ~40-56px) */
 .story-ring--trusted {
-    border: 2px solid transparent !important;
+    border: 1px solid transparent !important;
     background-image: linear-gradient(var(--color-surface, #fff), var(--color-surface, #fff)), linear-gradient(45deg, #feda75, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%) !important;
     background-origin: border-box !important;
     background-clip: content-box, border-box !important;
-    padding: 2px;
+    padding: 1px;
 }
 
 /* ─── Bottom nav mobile façon Instagram (5 icônes) ────────────────────────── */
