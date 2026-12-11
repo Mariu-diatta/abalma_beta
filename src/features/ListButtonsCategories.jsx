@@ -121,7 +121,7 @@ const ListButtonsCategories = ({
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.97 }}
                 className={`
-                    flex items-center gap-2 px-2 py-2.5 rounded-xl text-sm font-medium mt-3
+                    flex items-center gap-2 px-3 mx-2 md:mx-0.5 my-5 py-2.5 rounded-xl text-sm font-medium mt-3
                     border border-blue-300 transition-all duration-200 select-none
                     ${isOpen
                         ? " text-indigo-600"

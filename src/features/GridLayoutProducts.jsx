@@ -158,7 +158,7 @@ const GridLayoutProduct = () => {
 
         fetchProducts();
 
-    }, [activeButtonCategory, categorySelectedData, fetchOwnersFor]);
+    }, [activeButtonCategory, categorySelectedData, fetchOwnersFor, dispatch]);
 
     // Popover catégorie survolée (indépendant de la liste principale)
     useEffect(() => {
@@ -282,9 +282,10 @@ const GridLayoutProduct = () => {
                 owners={owners}
 
             />
-            <section className="px-1 py-1 ">
+
+            <section className={`${filteredItemsLenght ? "hidden" : "px-1 py-1 "}`}>
                 <SectionCard className="py-0.5 ">
-                    <aside className={`${filteredItemsLenght ? "hidden" : "p-0"}`}>
+                    <aside>
 
                         <PaginationProduit products={filteredItemsPopover} />
 

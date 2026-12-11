@@ -113,9 +113,9 @@ const HomeContain = () => {
                 {/* ============ HERO / COMPOSER ============ */}
                 <section className="px-1 pt-2 w-full">
 
-                    <SectionCard className="grid grid-cols-1 md:grid-cols-2 py-2 px-0.5 space-y-4 space-x-0 relative overflow-hidden w-full ring-1 ring-indigo-100/60 items-center">
+                    <SectionCard className="flex flex-wrap justify-center items-center py-2 px-0.5 space-y-4 space-x-0 relative overflow-hidden w-full ring-1 ring-indigo-100/60 items-center">
 
-                        <div className="max-w-full flex flex-col md:flex-row items-center md:items-start md:ps-10 justify-center gap-3">
+                        <div className="max-w-full flex flex-col md:flex-row items-center md:items-start justify-center gap-3">
 
                             {/* blob décoratif */}
                             <div className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br from-indigo-300/40 to-purple-300/30 blur-3xl" />
@@ -128,7 +128,7 @@ const HomeContain = () => {
                                 <StatPill icon={Bell} label="Live" value="24 en ligne" tone="rose" className="hidden" />
                             </div>
 
-                            <div className=" relative">
+                            <div className="text-center relative">
                                 <div>
                                     <TitleCompGen title={t("social_market")} />
                                     <p className="text-sm text-gray-500 mt-1">
@@ -162,7 +162,7 @@ const HomeContain = () => {
                             </div>
 
                             {/* Tabs */}
-                            <div className="flex justify-center gap-2 pt-1 overflow-x-auto no-scrollbar overflow-y-hidden mx-auto scrollbor_hidden w-full py-3">
+                            <div className="flex justify-center gap-2 pt-1 px-4 overflow-x-auto no-scrollbar overflow-y-hidden mx-auto scrollbor_hidden w-full py-3">
                                 {TABS?.map(({ id, label, icon: Icon }) => {
                                     const active = activeTab === id;
                                     return (
