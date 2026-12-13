@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "framer-motion";
 
+
 // ─── Utilitaires ──────────────────────────────────────────────────────────────
 const normalizeKey = (cat) => cat.replace(/_/g, "").toLowerCase();
 const formatLabel = (cat) =>

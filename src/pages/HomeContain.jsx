@@ -169,7 +169,7 @@ const HomeContain = () => {
                                         <button
                                             key={id}
                                             onClick={() => setActiveTab(id)}
-                                            className={`flex flex-col items-center gap-0 p-2 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200
+                                            className={`flex flex-col items-center gap-0 p-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200
                                                 ${active
                                                     ? 'bg-gradient-to-r from-indigo-300 to-purple-300 text-white shadow-md shadow-indigo-200 scale-[1.03]'
                                                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:scale-[1.02]'}`}
@@ -188,16 +188,12 @@ const HomeContain = () => {
                 </section>
 
                 {/* ============ STORIES VENDEURS ============ */}
-                {
-                    user? 
-                    <section className="px-1 mt-5 hidden">
-                        <SectionCard className="py-3">
+
+                    <section className="px-1 mt-5">
+                        <SectionCard className="py-1">
                             <SellerStoriesBar />
                         </SectionCard>
                     </section>
-                    :
-                    null
-                }
 
                 {/* ============ FEED PRINCIPAL ============ */}
                 <section className="px-0 mt-5 w-full">

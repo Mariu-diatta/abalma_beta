@@ -15,6 +15,7 @@ import {
 import {
     addMessageNotif
 } from "../slices/chatSlice";
+import {productsCategory} from "../slices/productSlice"
 
 import OwnerAvatar from "../components/OwnerProfil";
 import ProductDetailsSection from "../pages/ProductViewsDetails";
@@ -35,9 +36,8 @@ const GridProductDefault = ({ categorie_item }) => {
     const DEFAULT_ACTIVE_CATEGORY = CONSTANTS?.ALL;
     const cartItems = useSelector(state => state.cart.items);
     const currentUser = useSelector(state => state.auth.user);
-
-    const [productData, setProductData] = useState([]);
-    const [owners, setOwners] = useState({});
+    const productData = useSelector(state =>state?.products.categoryItems)
+    const owners = useSelector(state =>state?.products.productOwners)
     const [modalData, setModalData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
     const categorySelectedData = useSelector(state => state?.navigate?.categorySelectedOnSearch)
@@ -88,13 +88,7 @@ const GridProductDefault = ({ categorie_item }) => {
             const fetchProductsAndOwners = async () => {
 
                 try {
-
-
-                    console.log("Categorie sélectionnée before", category)
-
-                    console.log("Categorie sélectionnée", category.toLowerCase())
-
-
+                    //dispatch(clearCategoryProducts())
                     const url = isDefaultCategory(category.toLowerCase()) ? API_ENDPOINTS.PRODUCTS.DEFAULT_LIST : API_ENDPOINTS.PRODUCTS.FILTER
 
                     const { data: products } = await api.get(url, {
@@ -105,32 +99,7 @@ const GridProductDefault = ({ categorie_item }) => {
 
                     const filtered = products.filter(item => parseInt(item?.quantity_product) !== 0);
 
-                    setProductData(filtered);
-
-                    const uniqueOwnerIds = [...new Set(products.map(p => p?.fournisseur?.id))]
-                        .filter(id => id != null);
-
-                    const responses = await Promise.all(
-
-                        uniqueOwnerIds.map(id =>
-
-                            api.get(API_ENDPOINTS.CLIENTS.DETAIL(id))
-
-                                .then(res => ({ id, data: res.data }))
-
-                                .catch(() => ({ id, data: null }))
-                        )
-                    );
-
-                    const ownerMap = responses.reduce((acc, { id, data }) => {
-
-                        if (data) acc[id] = data;
-
-                        return acc;
-
-                    }, {});
-
-                    setOwners(ownerMap);
+                    dispatch(productsCategory(filtered));
 
                 } catch (error) {
 
@@ -199,7 +168,7 @@ const GridProductDefault = ({ categorie_item }) => {
 
     return (
 
-        <div className="py-3 justify-center items-center my-6 px-1">
+        <div className="py-3 justify-center items-center mb-10 px-1 mt-[7dvh]">
 
             <ProductDetailsSection
                 isOpen={!!modalData}

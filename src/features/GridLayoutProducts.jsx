@@ -13,6 +13,7 @@ import {
     updateSelectedProduct,
     updateNumberProduct
 } from '../slices/cartSlice';
+import {setProducts,clearProducts} from "../slices/productSlice"
 
 import api from '../services/Axios';
 import { API_ENDPOINTS } from "../services/apiEndpoints";
@@ -34,7 +35,6 @@ import NoContentComp from '../components/NoContentComp';
 
 import { useTranslation } from 'react-i18next';
 import PaginationProduit from './PaginationProduit';
-
 
 const DEFAULT_ACTIVE_CATEGORY = CONSTANTS.ALL;
 
@@ -148,6 +148,9 @@ const GridLayoutProduct = () => {
 
     const currentUser = useSelector(state => state?.auth?.user);
 
+    // SOURCE UNIQUE DE VERITE DES PRODUITS
+    const products = useSelector(state =>state?.products.items)
+
     const categorySelectedData = useSelector(
         state => state?.navigate?.categorySelectedOnSearch
     );
@@ -161,14 +164,11 @@ const GridLayoutProduct = () => {
     const [activeButtonCategory, setActiveButtonCategory] =
         useState(DEFAULT_ACTIVE_CATEGORY);
 
-    // SOURCE UNIQUE DE VERITE DES PRODUITS
-    const [products, setProducts] = useState([]);
-
     const [nextPage, setNextPage] = useState(null);
 
     const [loading, setLoading] = useState(false);
 
-    const [owners, setOwners] = useState({});
+    const owners=useSelector(state=>state.products.productOwners)
 
     const [modalData, setModalData] = useState(null);
 
@@ -242,70 +242,6 @@ const GridLayoutProduct = () => {
 
     }, [dispatch, modalData]);
 
-
-    // --------------------------------------------------
-    // RECUPERATION DES FOURNISSEURS
-    // --------------------------------------------------
-
-    const fetchOwnersFor = useCallback(async (productList) => {
-
-        const uniqueOwnerIds = [
-            ...new Set(
-                productList
-                    .map(product => product?.fournisseur?.id)
-                    .filter(id => id != null)
-            )
-        ];
-
-        if (uniqueOwnerIds.length === 0) return;
-
-        // Evite de récupérer les fournisseurs déjà présents.
-        const responses = await Promise.all(
-
-            uniqueOwnerIds.map(async id => {
-
-                try {
-
-                    const response = await api.get(
-                        API_ENDPOINTS.CLIENTS.DETAIL(id)
-                    );
-
-                    return {
-                        id,
-                        data: response.data
-                    };
-
-                } catch {
-
-                    return {
-                        id,
-                        data: null
-                    };
-                }
-
-            })
-
-        );
-
-        setOwners(previous => {
-
-            const updated = { ...previous };
-
-            responses.forEach(({ id, data }) => {
-
-                if (data) {
-                    updated[id] = data;
-                }
-
-            });
-
-            return updated;
-
-        });
-
-    }, []);
-
-
     // ==================================================
     // 5. CHARGEMENT PRINCIPAL DES PRODUITS
     // ==================================================
@@ -330,7 +266,7 @@ const GridLayoutProduct = () => {
         setNextPage(null);
 
         // Réinitialisation de la liste lors d'une nouvelle recherche.
-        setProducts([]);
+        dispatch(clearProducts());
 
         const fetchProducts = async () => {
 
@@ -350,7 +286,7 @@ const GridLayoutProduct = () => {
                 const filtered = filterAvailableProducts(response);
 
                 // UNIQUE mise à jour de la liste principale.
-                setProducts(filtered);
+                dispatch(setProducts(filtered));
 
                 // Synchronisation de la pagination.
                 const next = response?.next ?? null;
@@ -363,9 +299,6 @@ const GridLayoutProduct = () => {
                 dispatch(
                     updateNumberProduct(response?.count ?? filtered.length)
                 );
-
-                // Récupération complémentaire des fournisseurs.
-                fetchOwnersFor(filtered);
 
             } catch (error) {
 
@@ -410,8 +343,7 @@ const GridLayoutProduct = () => {
 
     }, [
         requestConfig,
-        dispatch,
-        fetchOwnersFor
+        dispatch
     ]);
 
 
@@ -420,7 +352,6 @@ const GridLayoutProduct = () => {
     // ==================================================
 
     const loadMoreProducts = useCallback(async () => {
-
         // Protection contre les appels multiples.
         if (
             loadingRef.current ||
@@ -456,7 +387,7 @@ const GridLayoutProduct = () => {
             const filtered = filterAvailableProducts(response);
 
             // Fusion sans doublons.
-            setProducts(previous => {
+            dispatch(setProducts(previous => {
 
                 const existingIds = new Set(
                     previous.map(item => item.id)
@@ -465,18 +396,17 @@ const GridLayoutProduct = () => {
                 const newProducts = filtered.filter(
                     item => !existingIds.has(item.id)
                 );
-
                 return [...previous, ...newProducts];
 
-            });
+            }))
+
+            dispatch(updateNumberProduct(products?.length))
 
             const next = response?.next ?? null;
 
             nextPageRef.current = next;
 
             setNextPage(next);
-
-            fetchOwnersFor(filtered);
 
         } catch (error) {
 
@@ -501,7 +431,7 @@ const GridLayoutProduct = () => {
 
         }
 
-    }, [fetchOwnersFor]);
+    }, []);
 
 
     // ==================================================
