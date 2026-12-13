@@ -1,17 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { User } from "lucide-react";
 
-import api from "../services/Axios";
-import { API_ENDPOINTS } from "../services/apiEndpoints";
 import { getMediaUrl } from "../utils";
 import { addUser } from "../slices/chatSlice";
 import { setCurrentNav } from "../slices/navigateSlice";
 import LogIn from "../pages/Login";
 import RegisterForm from "../pages/Register";
-import updateSellers from "../slices/productSlice"
 
 const isTrustedSeller = (owner) => !!((owner?.is_pro || owner?.is_fournisseur || owner?.is_verified) && owner?.is_subscribed);
 
@@ -28,11 +25,7 @@ const SellerStoriesBar = () => {
 
     const currentUser = useSelector((state) => state.auth.user);
     const sellers = useSelector(state => state.products.productOwners)
-    const [loading, setLoading] = useState(true);
     const [authMode, setAuthMode] = useState(null);
-    const fetchedRef = useRef(false);
-
-
     const handleSellerClick = (owner) => {
         if (!currentUser) {
             setAuthMode("login");
@@ -44,7 +37,7 @@ const SellerStoriesBar = () => {
         navigate("/user-profil-contact");
     };
 
-    if (!loading && sellers.length === 0) return <></>;
+    if (sellers.length === 0) return <></>;
 
     return (
         <section

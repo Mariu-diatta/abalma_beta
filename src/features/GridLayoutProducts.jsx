@@ -155,8 +155,6 @@ const GridLayoutProduct = () => {
         state => state?.navigate?.categorySelectedOnSearch
     );
 
-    const [isButtonOver, setIsButtonOver] = useState(DEFAULT_ACTIVE_CATEGORY);
-
     // --------------------------------------------------
     // ETATS LOCAUX
     // --------------------------------------------------
@@ -164,7 +162,6 @@ const GridLayoutProduct = () => {
     const [activeButtonCategory, setActiveButtonCategory] =
         useState(DEFAULT_ACTIVE_CATEGORY);
 
-    const [nextPage, setNextPage] = useState(null);
 
     const [loading, setLoading] = useState(false);
 
@@ -263,8 +260,6 @@ const GridLayoutProduct = () => {
         // Réinitialisation de la pagination.
         nextPageRef.current = null;
 
-        setNextPage(null);
-
         // Réinitialisation de la liste lors d'une nouvelle recherche.
         dispatch(clearProducts());
 
@@ -293,8 +288,6 @@ const GridLayoutProduct = () => {
 
                 nextPageRef.current = next;
 
-                setNextPage(next);
-
                 // UNIQUE source de mise à jour du compteur global.
                 dispatch(
                     updateNumberProduct(response?.count ?? filtered.length)
@@ -314,8 +307,6 @@ const GridLayoutProduct = () => {
                 setProducts([]);
 
                 nextPageRef.current = null;
-
-                setNextPage(null);
 
                 dispatch(updateNumberProduct(0));
 
@@ -406,8 +397,6 @@ const GridLayoutProduct = () => {
 
             nextPageRef.current = next;
 
-            setNextPage(next);
-
         } catch (error) {
 
             if (!controller.signal.aborted) {
@@ -489,8 +478,6 @@ const GridLayoutProduct = () => {
             <ScrollableButtonsCategoryProducts
 
                 setActiveCategory={setActiveButtonCategory}
-
-                setActiveBtnOver={setIsButtonOver}
 
                 // Les produits proviennent de la source principale.
                 products={products}
@@ -576,7 +563,7 @@ const GridLayoutProduct = () => {
 
                 {/* CHARGEMENT PAGE SUIVANTE */}
 
-                {loading && products.length > 0 && (
+                {loading && products?.length > 0 && (
 
                     <div className="flex justify-center py-6">
 

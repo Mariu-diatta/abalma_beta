@@ -112,7 +112,7 @@ const GridProductDefault = ({ categorie_item }) => {
 
             fetchProductsAndOwners();
 
-    }, [DEFAULT_ACTIVE_CATEGORY]);
+    }, [DEFAULT_ACTIVE_CATEGORY,dispatch]);
 
 
     const productDataColsLenght = (productData?.length > 0 && cols?.length > 0)
