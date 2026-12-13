@@ -23,6 +23,7 @@ i18n
 
             translation: {
                 download_apk: "Download the Android app",
+                menu:"MENU",
                 featured_sellers: "Featured Sellers",
                 search_placeholder: "Search for a product, seller, or service...",
                 products: "Products",
@@ -895,6 +896,7 @@ i18n
         fr: {
 
             translation: {
+                menu:"MENU",
                 download_apk: "Télécharger l'application Android",
                 featured_sellers: "Vendeurs à la une",
                 search_placeholder: "Rechercher un produit, un vendeur, un service...",
@@ -1753,6 +1755,7 @@ i18n
         es: {
 
             translation: {
+                menu:"MENÚ",
                 download_apk: "Descargar la aplicación Android",
                 featured_sellers: "Vendedores destacados",
                 search_placeholder: "Buscar un producto, un vendedor o un servicio...",

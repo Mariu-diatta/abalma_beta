@@ -232,15 +232,15 @@ const MoreSheetMobile = ({ open, onClose }) => {
                     <MoreSheetLoginRegister onClose={onClose} />
                 )}
 
-                <div className="bg-blue-700 text-white rounded-lg p-2 my-3 flex items-center justify-between gap-3 py-2">
-                    <span className="text-sm" style={{ color: "white" }}>
+                <div className="border border-blue-700 text-black rounded-full p-2 my-3 flex items-center justify-between gap-3 py-2">
+                    <span className="text-sm">
                         {t("your_basket")}
                     </span>
                     <PayBack />
                 </div>
 
-                <div className="bg-blue-700 text-white rounded-lg p-2 flex items-center justify-between gap-3 py-2">
-                    <span className="text-sm" style={{ color: "white" }}>
+                <div className="border border-blue-700 text-black rounded-full p-2 flex items-center justify-between gap-3 py-2">
+                    <span className="text-sm" >
                         {t("choose_language")}
                     </span>
                     <LanguageDropdown />

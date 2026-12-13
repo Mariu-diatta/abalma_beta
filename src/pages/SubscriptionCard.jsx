@@ -64,7 +64,7 @@ function SubscriptionCard({
     return (
         <div
             className={
-                `relative flex flex-col justify-between rounded-lg shadow-md p-2 w-full max-w-sm transition transform
+                `relative flex flex-col justify-between rounded-lg shadow-md px-1 px-2 w-full max-w-sm transition transform
                 hover:shadow-2xl hover:-translate-y-1
                 animate-fade-in-up
                 ${highlight

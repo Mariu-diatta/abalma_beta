@@ -20,13 +20,13 @@ import { CONSTANTS, ENDPOINTS } from '../utils';
 /* ---------- petits composants utilitaires (local) ---------- */
 
 const StatPill = ({ icon: Icon, label, value, tone = 'indigo', className = "flex items-center gap-2 rounded-xl" }) => (
-    <div className={`${className} bg-${tone}-50 px-3 py-2 border border-${tone}-100 transition-shadow hover:shadow-sm`}>
+    <div className={`flex flex-col justify-center items-center ${className} bg-${tone}-50 px-3 py-2 border border-${tone}-100 transition-shadow hover:shadow-sm`}>
         <div className={`h-8 w-8 rounded-lg bg-${tone}-500/10 flex items-center justify-center`}>
             <Icon className={`h-4 w-4 text-${tone}-600`} />
         </div>
-        <div className="leading-tight">
+        <div className="leading-tight flex flex-row items-center justify-center gap-2">
             <p className="text-[11px] text-gray-500">{label}</p>
-            <p className="text-sm font-semibold text-gray-800">{value}</p>
+            <p className="text-[12px] font-semibold text-gray-800 rounded-full">{value}</p>
         </div>
     </div>
 );
@@ -113,7 +113,7 @@ const HomeContain = () => {
                 {/* ============ HERO / COMPOSER ============ */}
                 <section className="px-1 pt-2 w-full">
 
-                    <SectionCard className="flex flex-wrap justify-center items-center py-2 px-0.5 space-y-4 space-x-0 relative overflow-hidden w-full ring-1 ring-indigo-100/60 items-center">
+                    <SectionCard className="flex flex-wrap justify-center items-start gap-3 py-2 px-0.5 space-y-4 space-x-0 relative overflow-hidden w-full ring-1 ring-indigo-100/60 items-center">
 
                         <div className="max-w-full flex flex-col md:flex-row items-center md:items-start justify-center gap-3">
 
@@ -162,14 +162,14 @@ const HomeContain = () => {
                             </div>
 
                             {/* Tabs */}
-                            <div className="flex justify-center gap-2 pt-1 px-4 overflow-x-auto no-scrollbar overflow-y-hidden mx-auto scrollbor_hidden w-full py-3">
+                            <div className="flex  items-start justify-center gap-2 px-4 py-2 overflow-x-auto no-scrollbar overflow-y-hidden mx-auto scrollbor_hidden w-full ">
                                 {TABS?.map(({ id, label, icon: Icon }) => {
                                     const active = activeTab === id;
                                     return (
                                         <button
                                             key={id}
                                             onClick={() => setActiveTab(id)}
-                                            className={`flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200
+                                            className={`flex flex-col items-center gap-0 p-2 py-3 rounded-full text-sm font-medium whitespace-nowrap transition-all duration-200
                                                 ${active
                                                     ? 'bg-gradient-to-r from-indigo-300 to-purple-300 text-white shadow-md shadow-indigo-200 scale-[1.03]'
                                                     : 'bg-gray-100 text-gray-700 hover:bg-gray-200 hover:scale-[1.02]'}`}
@@ -284,7 +284,7 @@ const HomeContain = () => {
                 </section>
 
                 {/* ============ SUBSCRIPTIONS ============ */}
-                <section className="px-1 mt-6 space-y-3">
+                <section className=" mt-6">
 
 
                     <SectionHeader
@@ -297,7 +297,7 @@ const HomeContain = () => {
                     </p>
 
 
-                    <SectionCard className="px-2">
+                    <SectionCard className="px-0">
                         <SubscriptionsPage />
                     </SectionCard>
 
