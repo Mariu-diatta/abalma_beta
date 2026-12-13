@@ -13,7 +13,6 @@ import { useSelector} from 'react-redux';
 
 const ScrollableCategoryButtons = ({
     setActiveCategory,
-    setActiveBtnOver,
     products,
     openModal,
     owners,
@@ -44,12 +43,10 @@ const ScrollableCategoryButtons = ({
 
         if (productSpecificHandler) {
 
-            setActiveBtnOver(productSpecificHandler);
-
             dispatch(updateCurrentButtonCategoryHover(productSpecificHandler))
         }
 
-    }, [productSpecificHandler, setActiveBtnOver, dispatch]);
+    }, [productSpecificHandler, dispatch]);
 
     return (
 
