@@ -216,14 +216,15 @@ const ProductDetailsSection = ({ isOpen, onClose }) => {
 
         <div
             className="
-            fixed 
-            inset-0
-            z-[2147483647]
-            flex
-            items-center
-            justify-center
-            bg-slate-950/55
-            backdrop-blur-[2px]
+                fixed
+                inset-0
+                z-[2147483647]
+                flex
+                items-center
+                justify-center
+                bg-slate-950/55
+                backdrop-blur-[2px]
+                pb-[30dvh]
             "
         >
 
@@ -637,7 +638,7 @@ const ProductDetailsSection = ({ isOpen, onClose }) => {
                             </section>
 
                             {/* FOOTER DATE */}
-                            <div className="mt-6 flex items-center justify-end text-[11px] text-slate-400 gap-2">
+                            <div className="pb-[15dvh] mt-6 flex items-center justify-end text-[11px] text-slate-400 gap-2">
 
                                 <Clock size={12} />
 
